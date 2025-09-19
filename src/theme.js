@@ -17,8 +17,22 @@ const CONTAINER_SIZES = {
   xxl: rem("1600px"),
 };
 
+const slightlyPurple = [
+  "#f3f3f7",
+  "#e4e4e7",
+  "#c5c6d0",
+  "#a4a7b9",
+  "#888ca5",
+  "#777b9a",
+  "#6e7395",
+  "#5d6282",
+  "#525775",
+  "#404561",
+];
+
 export const mantineTheme = createTheme({
   /** Put your mantine theme override here */
+  fontFamily: "DM Sans, sans-serif",
   fontSizes: {
     xs: rem("12px"),
     sm: rem("14px"),
@@ -41,7 +55,9 @@ export const mantineTheme = createTheme({
     "2xl": rem("28px"),
     "3xl": rem("32px"),
   },
-  primaryColor: "gray",
+  colors: {
+    slightlyPurple,
+  },
   components: {
     /** Put your mantine component override here */
     Container: Container.extend({

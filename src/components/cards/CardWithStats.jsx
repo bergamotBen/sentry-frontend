@@ -1,5 +1,6 @@
 import { Card, Group, Image, RingProgress, Text } from "@mantine/core";
 import classes from "./CardWithStats.module.css";
+import { useMantineTheme } from "@mantine/core";
 
 const stats = [
   { title: "Balance", value: "£11" },
@@ -8,6 +9,7 @@ const stats = [
 ];
 
 export function CardWithStats() {
+  const theme = useMantineTheme();
   const items = stats.map((stat) => (
     <div key={stat.title}>
       <Text size="xs" color="dimmed">
@@ -20,12 +22,19 @@ export function CardWithStats() {
   ));
 
   return (
-    <Card withBorder padding="lg" radius="md" className={classes.card}>
+    <Card
+      withBorder
+      padding="lg"
+      radius="md"
+      className={classes.card}
+      style={{ backgroundColor: theme.colors.slightlyPurple[1] }}
+    >
       <Card.Section>
         <Image
           src="https://plus.unsplash.com/premium_photo-1661722534401-18d918a7a898?w=800&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MXx8cGVuc2lvbnxlbnwwfHwwfHx8MA%3D%3D"
           alt="Calculating pension"
           height={100}
+          style={{ borderRadius: "var(--mantine-radius-sm)" }}
         />
       </Card.Section>
 
